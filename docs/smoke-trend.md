@@ -22,3 +22,4 @@
 | 2026-11-28 | success | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | 特殊記事 map 2.76s / bucket 2.58s / stuff 3.31s / music 2.51s |
 | 2026-11-29 | success | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | 特殊記事 map 2.93s / bucket 2.84s / stuff 3.83s / music 3.75s |
 | 2026-11-30 | success | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | 特殊記事 map 4.46s / bucket 2.79s / stuff 3.21s / music 4.27s |
+| 2026-12-01 | failure | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | ○/○ | 特殊記事 map 3.37s / bucket 2.98s / stuff -s / music 2.72s。異常: article-stuff。ラン: https://github.com/freddiefujiwara/freddiefujiwara.github.io/actions/runs/46620167834 |
