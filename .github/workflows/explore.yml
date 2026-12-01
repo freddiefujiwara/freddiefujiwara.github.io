@@ -1,0 +1,58 @@
+name: Explore (AI site tour)
+
+on:
+  schedule:
+    # 06:40 JST every day, after the 06:00 production smoke
+    - cron: "40 21 * * *"
+  workflow_dispatch:
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: explore
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: explore/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium
+        run: npx @e2e-dev/web install chromium
+      # Non-gating by design: findings must not fail the job.
+      # The deterministic alarm stays with the production smoke.
+      - name: Run explore (Gemini)
+        continue-on-error: true
+        env:
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+          E2E_TELEMETRY_DISABLED: '1'
+        run: |
+          npx e2e explore '初めての訪問者として、トップページのリンク集（ハブ）を起点に、ブログと各アプリをできるだけ幅広く一巡してください。同じページを繰り返し確認せず、多くのリンク先を巡ることを優先してください。リンク切れ、真っ白や「Loading...」のまま止まる表示、レイアウトの崩れ、迷いやすい導線を見つけたら報告してください。読み取り専用です。フォームの送信、購入、外部サイトへの遷移はしないでください。' --target web --max-steps 10 2>&1 | tee explore-output.txt
+      - name: Write findings to the step summary
+        if: always()
+        run: |
+          {
+            echo '## Explore findings'
+            echo ''
+            if [ -f explore-output.txt ]; then
+              sed 's/\x1b\[[0-9;]*m//g' explore-output.txt | sed -n '/Findings/,$p' | head -200
+            else
+              echo 'No output captured.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload explore results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: explore-results
+          path: |
+            explore/.e2e
+            explore/explore-output.txt
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

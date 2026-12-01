@@ -1,0 +1,1 @@
+{"dependencies":{"@ai-sdk/google":"^4.0.129","@e2e-dev/web":"^0.17.1","ai":"^7.0.186","e2e":"^0.26.0"},"description":"Daily AI explore tour of freddiefujiwara.com (e2e framework, non-gating)","license":"ISC","name":"freddiefujiwara-explore","private":true,"version":"1.0.0"}
