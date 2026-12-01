@@ -56,3 +56,30 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 14
+      # The findings also go to the owner's Gmail via ai-gas
+      # (action: report, dedicated token). Mail trouble must not
+      # fail the job either.
+      - name: Email the report via ai-gas
+        if: always()
+        continue-on-error: true
+        env:
+          EXPLORE_REPORT_TOKEN: ${{ secrets.EXPLORE_REPORT_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo 'freddiefujiwara.com explore 日次レポート'
+            echo "Run: $RUN_URL"
+            echo ''
+            if [ -f explore-output.txt ]; then
+              sed 's/\x1b\[[0-9;]*m//g' explore-output.txt | sed -n '/Findings/,$p' | head -300
+            else
+              echo 'explore の出力を取得できませんでした。'
+            fi
+          } > report-body.txt
+          jq -n --arg token "$EXPLORE_REPORT_TOKEN" \
+            --arg subject "[explore] 日次レポート $(TZ=Asia/Tokyo date +%F)" \
+            --rawfile body report-body.txt \
+            '{action: "report", token: $token, subject: $subject, body: $body}' \
+          | curl -s -L --max-time 60 -H 'Content-Type: application/json' \
+              --data @- 'https://script.google.com/macros/s/AKfycbzns3Aa8ZA-cZWVIdHquFsP3oSyV9PHhbDr0pe-lGu0iPStYp_I9nY_T2Ubol31Fzc-LQ/exec'
+          echo ''
