@@ -249,12 +249,15 @@
         display: grid; grid-template-columns: 44px 1fr auto; gap: 18px; align-items: center;
         padding: 22px 6px; border-bottom: 1px solid var(--line);
       }
-      @media (max-width: 560px) { .act { grid-template-columns: 1fr auto; } .act .ic { display: none; } }
       .act .ic {
         width: 44px; height: 44px; border-radius: 50%;
         display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
       }
       .act .ic svg { width: 21px; height: 21px; }
+      /* 狭い画面ではアイコンを畳んで2カラムにする。この @media は
+         .act .ic の display:grid より後ろに置くこと（前に置くと
+         詳細度が同じ display:grid に負けてアイコンが残り、行が崩れる） */
+      @media (max-width: 560px) { .act { grid-template-columns: 1fr auto; } .act .ic { display: none; } }
       .act h3 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.02em; }
       .act h3 .handle { color: var(--ink-3); font-weight: 500; font-size: 13.5px; margin-left: 10px; letter-spacing: 0.02em; }
       .act p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
