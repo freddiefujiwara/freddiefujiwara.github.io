@@ -12,7 +12,7 @@ const apps = [
     signInText: "Googleログインが必要です",
     privateViews: ["#list", "#compose", "#detail", "#thread"],
     gas: {
-      prod: "AKfycbyz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc",
+      prod: "AKfycbz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc",
       staging: "AKfycbyHWWeIjv6FjcQtxoHXPB1oYNxEv8o-Wu2Z4kuSQU1QU1ldsavN5_BfiI-aiTcmjRic1g",
     },
     denied: { ok: false },
