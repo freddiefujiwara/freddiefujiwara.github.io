@@ -177,7 +177,11 @@ describe('stagingBannerHtml', () => {
     for (const [, href] of STAGING_LINKS) {
       expect(html).toContain(`href="${href}"`);
     }
-    expect(STAGING_LINKS).toHaveLength(13);
+    expect(STAGING_LINKS).toHaveLength(15);
+    expect(STAGING_LINKS).toContainEqual(["AI", "/ai/staging/"]);
+    expect(STAGING_LINKS).toContainEqual(["Gmail", "/gmail/staging/"]);
+    expect(STAGING_LINKS).toContainEqual(["タスク", "/tasks/staging/"]);
+    expect(html).not.toContain('href="/muse/staging/"');
   });
 
   it('リンクに下線を指定する（トップ側の a の下線なし指定に打ち消されないため）', () => {
