@@ -21,7 +21,7 @@ const apps = [
     name: "Tasks",
     path: "/tasks/",
     signInText: "続けるには Google アカウントでサインインしてください。",
-    privateViews: ["#app"],
+    privateViews: ["#app", "#detail", "#list-create"],
     gas: {
       prod: "AKfycbxoDVx-jHOuNLfZbZ01ebGKOMpzUHrJFH8OXte_l6HDPM5TJ00R-t96CObME33JHtzjXQ",
       staging: "AKfycbxexIDPAXPtny9KaXJyzqZUPgCJmZJSmRsz4il80SPaRwz7XnWRgScN2GPBuhnLiEaC-Q",
@@ -50,7 +50,13 @@ for (const app of apps) {
       await expect(page).toHaveURL(new URL(path, SITE).href);
       const gate = page.locator("#gate");
       await expect(gate.getByText(app.signInText, { exact: true })).toBeVisible();
-      await expect(gate.locator("#google-button iframe")).toBeVisible();
+      const googleButton = gate.locator("#google-button");
+      // GIS can render a visible iframe or a visible HTML fallback button.
+      await expect.poll(async () =>
+        (await googleButton.locator("iframe").isVisible()) ||
+        (await googleButton.getByRole("button", { name: /Google/i }).isVisible()),
+        { message: "Google sign-in must render a visible control" },
+      ).toBe(true);
       for (const selector of app.privateViews) {
         const view = page.locator(selector);
         await expect(view).toHaveCount(1);
