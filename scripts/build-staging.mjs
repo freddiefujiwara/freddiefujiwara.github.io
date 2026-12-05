@@ -39,6 +39,8 @@ export const STAGING_LINKS = [
   ["リーダー", "/reader/staging/"],
   ["音楽管理", "/music-admin/staging/"],
   ["AI", "/ai/staging/"],
+  ["Gmail", "/gmail/staging/"],
+  ["タスク", "/tasks/staging/"],
 ];
 
 // The link back to production, appended after the staging links.
