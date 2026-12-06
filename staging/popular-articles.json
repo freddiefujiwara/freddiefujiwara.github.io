@@ -4,7 +4,7 @@
     {
       "id": "1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title": "持ち物リスト",
-      "views": 248,
+      "views": 251,
       "href": "https://freddiefujiwara.com/blog/1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title_en": "Everything I Own",
       "title_zh": "装箱单"
@@ -20,7 +20,7 @@
     {
       "id": "1V7cXplHKbsT48EhLarl-SPHfDV-lSEafEId2OMgExkg",
       "title": "川口の歌を、まとめました",
-      "views": 205,
+      "views": 195,
       "href": "https://freddiefujiwara.com/blog/1V7cXplHKbsT48EhLarl-SPHfDV-lSEafEId2OMgExkg",
       "title_en": "I've compiled a list of songs by Kawaguchi.",
       "title_zh": "我整理了一份川口的歌曲列表。"
@@ -34,12 +34,12 @@
       "title_zh": "川口县拥有超过57000名外国居民。日语入门志愿者课程第一期开课。"
     },
     {
-      "id": "1Shso7kKRSzJOptQiEXdlB5Pi1WBQypw96OF1AagStyI",
-      "title": "ノートパソコンの起動が、1分41秒から24秒になりました",
-      "views": 86,
-      "href": "https://freddiefujiwara.com/blog/1Shso7kKRSzJOptQiEXdlB5Pi1WBQypw96OF1AagStyI",
-      "title_en": "My laptop's boot time has decreased from 1 minute 41 seconds to 24 seconds.",
-      "title_zh": "我的笔记本电脑启动时间从 1 分 41 秒减少到 24 秒。"
+      "id": "1ORcobKE3DfRrSUV6yMUodfVQgiL1ouKaCTWKTEFUR6A",
+      "title": "川口の行きたい店とスポットをまとめました",
+      "views": 84,
+      "href": "https://freddiefujiwara.com/blog/1ORcobKE3DfRrSUV6yMUodfVQgiL1ouKaCTWKTEFUR6A",
+      "title_en": "I've compiled a list of shops and spots I want to visit in Kawaguchi.",
+      "title_zh": "我整理了一份我想在川口市参观的商店和景点的清单。"
     }
   ],
   "series": [
@@ -84,5 +84,5 @@
       "title_zh": "网站运营的幕后：主页的运营费，每月要付多少？"
     }
   ],
-  "updated_at": "2026-12-06T05:41:35.154Z"
+  "updated_at": "2026-12-06T15:11:54.041Z"
 }
