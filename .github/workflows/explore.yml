@@ -32,7 +32,7 @@ jobs:
           GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           E2E_TELEMETRY_DISABLED: '1'
         run: |
-          npx e2e explore '初めての訪問者として、トップページのリンク集（ハブ）を起点に、ブログと各アプリをできるだけ幅広く一巡してください。同じページを繰り返し確認せず、多くのリンク先を巡ることを優先してください。リンク切れ、真っ白や「Loading...」のまま止まる表示、レイアウトの崩れ、迷いやすい導線を見つけたら報告してください。読み取り専用です。フォームの送信、購入、外部サイトへの遷移はしないでください。' --target web --max-steps 10 2>&1 | tee explore-output.txt
+          npx e2e explore '川口の週末の行き先を探す読者として、トップページのリンク集を起点に、ブログと各アプリを一巡してください。このサイトの目的は、川口の街歩き記録と、個人開発のアプリへの入口です。読者が目的の記事やアプリにたどり着けない、リンク切れ、真っ白やLoading...のまま止まる表示、レイアウトの崩れを見つけたら、期待と実際と、なぜ問題か分かる形で報告してください。同じ種類の指摘を繰り返さず、多くのリンク先を巡ることを優先してください。読み取り専用です。フォームの送信、購入、外部サイトへの遷移はしないでください。' --target web --max-steps 10 2>&1 | tee explore-output.txt
       - name: Write findings to the step summary
         if: always()
         run: |
