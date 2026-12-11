@@ -66,7 +66,9 @@ export const TARGETS = [
     kind: "article",
     url: `${BLOG_PROD}?id=1V7cXplHKbsT48EhLarl-SPHfDV-lSEafEId2OMgExkg`,
   },
-  // The twelve GAS endpoints (production + staging). A JSON
+  // The GAS endpoints: every web-app GAS production deployment,
+  // plus the staging deployments whose IDs are public in the
+  // frontends. A JSON
   // answer means the web app is authorized and serving; an
   // HTML answer is the sign-in / Access Denied page of a
   // lapsed authorization. alarm's {"ok":false,...} and
@@ -127,7 +129,28 @@ export const TARGETS = [
     target: "asset-staging",
     kind: "endpoint",
     url: GAS("AKfycbwaNgQjqAJCOKt8ReWAE6uhEZzEBuRRsnRbRFsa16RpVQSs6KSRVCPNZnalOXZWy0CE"),
-  },
+  },  { target: "ai-prod", kind: "endpoint", url: GAS("AKfycbzns3Aa8ZA-cZWVIdHquFsP3oSyV9PHhbDr0pe-lGu0iPStYp_I9nY_T2Ubol31Fzc-LQ") },
+  { target: "gmail-prod", kind: "endpoint", url: GAS("AKfycbz9SmhnvCcAfgLjYpV_pLbDcMMzVVkpeJv_Camk88h9JeucgRKxfESTfrWbcJQ9Qydc") },
+  { target: "gmail-staging", kind: "endpoint", url: GAS("AKfycbyHWWeIjv6FjcQtxoHXPB1oYNxEv8o-Wu2Z4kuSQU1QU1ldsavN5_BfiI-aiTcmjRic1g") },
+  { target: "tasks-prod", kind: "endpoint", url: GAS("AKfycbxoDVx-jHOuNLfZbZ01ebGKOMpzUHrJFH8OXte_l6HDPM5TJ00R-t96CObME33JHtzjXQ") },
+  { target: "tasks-staging", kind: "endpoint", url: GAS("AKfycbxexIDPAXPtny9KaXJyzqZUPgCJmZJSmRsz4il80SPaRwz7XnWRgScN2GPBuhnLiEaC-Q") },
+  { target: "reader-prod", kind: "endpoint", url: GAS("AKfycbz-0BmbGrFsfaI9vkVsvc-f_69iq0HIfJMluS_H_SXpUnLxlU6lvYkDgmZpIvw1IpwB") },
+  { target: "reader-staging", kind: "endpoint", url: GAS("AKfycby2r64n2e4WEdp3mG1FedQdUNX7mibracceYzN-aZj54ErWV_qtMEKqrYOcSMu1oa8qtA") },
+  { target: "xuexi-prod", kind: "endpoint", url: GAS("AKfycbzF6pjmKb_NmegiM9nAqm5FIt4B_o-lyoDoFNGz0xwETqUIkROAhfkzyljmbI-0fLgRzw") },
+  { target: "music-prod", kind: "endpoint", url: GAS("AKfycbzhGqDJUY9qoyHx81sUiV2SSBAR1XzMQxdnqx-guYpIwhHikt8WlaN21PHcL9NkJA-Mbg") },
+  { target: "music-staging", kind: "endpoint", url: GAS("AKfycbxy4MH-lBmB5DYHk_Gcijqf-lJHV4kt24qKUCq7eH2c99kIYlxPjhMGh8PfvZs1wT6O") },
+  { target: "social-prod", kind: "endpoint", url: GAS("AKfycbypis7IqAtM2u0_h7ysiZ5UgztUEwNYJ1zPMnr8IbTBXiyfiapfRMtD_9CxVpc5G8YVzQ") },
+  { target: "social-staging", kind: "endpoint", url: GAS("AKfycbyRCLUuKbRElDdlUc0Rqh6Qxdfxd5R8hICpRe-keEyGCe1z-mC9gfN798MlXfQgY8kw") },
+  { target: "bucket-prod", kind: "endpoint", url: GAS("AKfycbwUF0Lt3OG5kE0IqTyrkciEcUFIXZULI7aM-xJtR_4nrvqOSlIOVKADtFolAvSwFko6Vw") },
+  { target: "bucket-staging", kind: "endpoint", url: GAS("AKfycbylntjD8K8_9bIHFy2edMYYXoufciAFL5uxKcGiHuqKujif8nGoWu7HKoXG7t2p-Lcg") },
+  { target: "air-condition-prod", kind: "endpoint-text", url: GAS("AKfycbz61Wl_rfwYOuZ0z2z9qeegnIsanQeu6oI3Q3K5gX66Hgroaoz2z466ck9xMSvBfHpwUQ") },
+  { target: "groq-prod", kind: "endpoint", url: GAS("AKfycbzCuadMRvTEB_iNYUV6TdvGQjjN8ntmJr-2YzLY71h7y-hyIiBCz5eBzvAR9N-wgTX02w") },
+  { target: "ogp-png-prod", kind: "endpoint", url: GAS("AKfycbzbMAKxkzHlwN8SY7ygJA34xYESMNNdkGNt8vv1XMcZSksgHsUwOxCCdP-wgg6fv7M") },
+  { target: "time-table-prod", kind: "endpoint", url: GAS("AKfycbx3ieeSBJbTF27aEd49BQAnwlGjuk8Juk93SxTb5T2kmJymHeYlJLORzOCEXMMut3yEtQ") },
+  { target: "url-fetch-prod", kind: "endpoint", url: GAS("AKfycbx6iFGnB5EaSVedN5mk8F1L0iO9orwZZiOz_2m6wIRzHA1XsU555ib0Ex2LMCR1nLOvhw") },
+  { target: "calendar-prod", kind: "endpoint", url: GAS("AKfycbxea2lc1nqscxI3GbdCSTy9PhGmOR3Tggd5uM1u3BwSTP97dznAH79JC3Z6WI5vrgWG2w") },
+  { target: "ogp-api-prod", kind: "endpoint", url: GAS("AKfycbxNrWoxEYKlv7X86hSB6YPO9FlV6JJA9sfBawSJ5Y5naxY_g09YThj1rrBl4HnWvcPQjQ") },
+  { target: "weather-prod", kind: "endpoint", url: GAS("AKfycby0-E1ZmOIA8Y1hG5YtRj2DDqTFxi1oAgN35jLYSBOyT8m4L9FY9uqOMRuDw_pJcgKIRQ") },
 ];
 
 // An endpoint is healthy when its body parses as JSON; the
@@ -151,6 +174,13 @@ export const judgeResult = ({ kind, status, ms, body }) => {
   }
   if (kind === "endpoint") {
     return isJsonBody(body);
+  }
+  if (kind === "endpoint-text") {
+    // air-condition-gas answers a bare GET with plain text
+    // ("NG"); only the HTML sign-in / Access Denied page of a
+    // lapsed authorization is abnormal.
+    const text = (body || "").trim();
+    return text !== "" && !text.startsWith("<");
   }
   return status === 200 && ms <= SLOW_MS;
 };
