@@ -55,9 +55,11 @@ describe('generateI18nPages（本物の public から生成）', () => {
 
   it('静的 UI が各言語に訳される', () => {
     expect(en).toContain('Popular Articles');
-    expect(en).toContain('Songs of Kawaguchi');
+    expect(en).toContain('data-i18n="nav.top">Home<');
+    expect(en).toContain('data-i18n="lang.current">English</span> ▾');
     expect(zh).toContain('热门文章');
-    expect(zh).toContain('川口之歌');
+    expect(zh).toContain('data-i18n="nav.top">首页<');
+    expect(zh).toContain('data-i18n="lang.current">中文</span> ▾');
   });
 
   it('og:title / og:description が各言語になり、og:image は言語別画像を指す', () => {
@@ -78,10 +80,10 @@ describe('generateI18nPages（本物の public から生成）', () => {
     expect(zh).toContain('<a href="/zh/" data-lang-link="zh" class="current" aria-current="page">中文</a>');
   });
 
-  it('スイッチャーはフッターにあり、ヘッダー（ナビ）には無い', () => {
+  it('スイッチャーはナビにもフッターにもある', () => {
     for (const page of [en, zh]) {
-      expect(page.indexOf('data-lang-link')).toBeGreaterThan(page.indexOf('<footer'));
-      expect(page.slice(0, page.indexOf('<header'))).not.toContain('data-lang-link');
+      expect(page.slice(0, page.indexOf('<header'))).toContain('data-lang-link');
+      expect(page.indexOf('<footer')).toBeLessThan(page.lastIndexOf('data-lang-link'));
     }
   });
 
@@ -107,9 +109,10 @@ describe('generateI18nPages（本物の public から生成）', () => {
       expect(stagingEn).toContain('<a href="/staging/" data-lang-link="ja"');
       expect(stagingEn).toContain('<a href="/staging/en/" data-lang-link="en"');
       expect(stagingEn).toContain('<a href="/staging/zh/" data-lang-link="zh"');
-      // ステージングでもスイッチャーはフッターにあり、ナビには無い
-      expect(stagingEn.indexOf('data-lang-link')).toBeGreaterThan(stagingEn.indexOf('<footer'));
-      expect(stagingEn.slice(0, stagingEn.indexOf('<header'))).not.toContain('data-lang-link');
+      // ナビとフッター両方のスイッチャーが /staging 配下になる
+      expect(stagingEn.match(/href="\/staging\/en\/" data-lang-link="en"/g)).toHaveLength(3);
+      expect(stagingEn).not.toContain('<a href="/en/" data-lang-link="en"');
+      expect(stagingEn).not.toContain('<a href="/" data-lang-link="ja"');
     } finally {
       rmSync(stagingOut, { recursive: true, force: true });
     }

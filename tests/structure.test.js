@@ -14,7 +14,7 @@ describe('ページ構造の不変条件', () => {
   });
 
   it('ナビのリンクが正しい並びと href で並んでいる', () => {
-    const links = [...document.querySelectorAll('.site-nav ul a')].map((a) => [
+    const links = [...document.querySelectorAll('.site-nav ul > li > a')].map((a) => [
       a.textContent.trim(),
       a.getAttribute('href'),
       a.getAttribute('data-spy'),
@@ -26,14 +26,31 @@ describe('ページ構造の不変条件', () => {
       ['情報交換', '#contact', 'contact'],
       ['ブログ', '/blog/', null],
       ['持ち物リスト', '/everything-i-own/', null],
-      ['川口の歌 ♪', '/music/', null],
     ]);
   });
 
-  it('川口の歌の項目に再生回数の受け皿（.music-play-count）がある', () => {
-    const span = document.querySelector('.site-nav a[href="/music/"] .music-play-count');
-    expect(span).not.toBeNull();
-    expect(span.textContent).toBe('');
+  it('ナビの末尾に言語切り替えがある（横並び3言語＋狭い画面用の現行言語メニュー）', () => {
+    const item = document.querySelector('.site-nav li.nav-lang');
+    expect(item).not.toBeNull();
+    const inline = [...item.querySelectorAll('.lang-inline a')].map((a) => [
+      a.textContent.trim(),
+      a.getAttribute('href'),
+      a.getAttribute('data-lang-link'),
+    ]);
+    expect(inline).toEqual([
+      ['日本語', '/', 'ja'],
+      ['English', '/en/', 'en'],
+      ['中文', '/zh/', 'zh'],
+    ]);
+    const menu = item.querySelector('details.lang-menu');
+    expect(menu).not.toBeNull();
+    expect(menu.querySelector('summary [data-i18n="lang.current"]').textContent).toBe('日本語');
+    expect(menu.querySelectorAll('.lang-menu-list a[data-lang-link]')).toHaveLength(3);
+  });
+
+  it('ナビに川口の歌の項目と再生回数の受け皿は残っていない', () => {
+    expect(document.querySelector('.site-nav a[href="/music/"]')).toBeNull();
+    expect(document.querySelector('.music-play-count')).toBeNull();
   });
 
   it('フッターのリンクは27件で、先頭がサイト内リンク4件', () => {
@@ -88,7 +105,7 @@ describe('ページ構造の不変条件', () => {
     const local = [...document.querySelectorAll('script[src]')]
       .map((s) => s.getAttribute('src'))
       .filter((src) => src.startsWith('/js/'));
-    expect(local).toEqual(['/js/gtag.js', '/js/i18n.js', '/js/main.js', '/js/web-vitals.iife.js', '/js/web-vitals-ga.js', '/js/music-count.js', '/js/sns-count.js', '/js/popular-articles.js']);
+    expect(local).toEqual(['/js/gtag.js', '/js/i18n.js', '/js/main.js', '/js/web-vitals.iife.js', '/js/web-vitals-ga.js', '/js/sns-count.js', '/js/popular-articles.js']);
     for (const src of local) {
       expect(existsSync(path.join(root, 'public', src)), src).toBe(true);
     }

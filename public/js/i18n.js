@@ -38,7 +38,7 @@
       "nav.top": "トップ",
       "nav.blog": "ブログ",
       "nav.list": "持ち物リスト",
-      "nav.music": "川口の歌",
+      "lang.current": "日本語",
       "section.about": "プロフィール",
       "section.activity": "活動・発信",
       "section.contact": "情報交換",
@@ -124,8 +124,7 @@
       "foot.dtdt": "dtdt（デシジョンツリー→デシジョンテーブル）",
       "foot.fine": "写真：このページの写真はすべて本人の撮影です。",
       "stuff.count": "全{n}点を公開しています。",
-      "popular.note": "直近{d}日で{v}回読まれています",
-      "music.plays": "{n}回再生"
+      "popular.note": "直近{d}日で{v}回読まれています"
     },
     en: {
       "title": "Fumikazu Fujiwara | A QA Engineer Walking Kawaguchi",
@@ -136,7 +135,7 @@
       "nav.top": "Home",
       "nav.blog": "Blog",
       "nav.list": "Everything I Own",
-      "nav.music": "Songs of Kawaguchi",
+      "lang.current": "English",
       "section.about": "Profile",
       "section.activity": "Activities",
       "section.contact": "Contact",
@@ -222,8 +221,7 @@
       "foot.dtdt": "dtdt (decision tree → decision table)",
       "foot.fine": "Photos: every photo on this page was taken by the author himself.",
       "stuff.count": "{n} items in total.",
-      "popular.note": "Read {v} times in the last {d} days",
-      "music.plays": "{n} plays"
+      "popular.note": "Read {v} times in the last {d} days"
     },
     zh: {
       "title": "藤原史和｜行走川口的QA工程师",
@@ -234,7 +232,7 @@
       "nav.top": "首页",
       "nav.blog": "博客",
       "nav.list": "物品清单",
-      "nav.music": "川口之歌",
+      "lang.current": "中文",
       "section.about": "个人简介",
       "section.activity": "活动与分享",
       "section.contact": "信息交流",
@@ -320,8 +318,7 @@
       "foot.dtdt": "dtdt（决策树→决策表）",
       "foot.fine": "照片：本页所有照片均为本人拍摄。",
       "stuff.count": "共公开 {n} 件物品。",
-      "popular.note": "最近 {d} 天已被阅读 {v} 次",
-      "music.plays": "播放 {n} 次"
+      "popular.note": "最近 {d} 天已被阅读 {v} 次"
     }
   };
   function isLang(value) {

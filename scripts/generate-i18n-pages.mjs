@@ -98,7 +98,8 @@ export function renderVariant(html, i18nJs, lang, { assetBase = "/", linkBase = 
   if (linkBase) {
     for (const langKey of ["ja", "en", "zh"]) {
       const href = langKey === "ja" ? "/" : `/${langKey}/`;
-      out = out.replace(
+      // replaceAll: the switcher appears more than once (nav and footer)
+      out = out.replaceAll(
         `href="${href}" data-lang-link="${langKey}"`,
         `href="${linkBase}${href}" data-lang-link="${langKey}"`
       );
