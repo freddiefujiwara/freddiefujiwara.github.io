@@ -14,12 +14,13 @@ import {
 } from '../scripts/measure-smoke.mjs';
 
 describe('measure-smoke targets', () => {
-  it('covers the top page, the four long-lived articles and twelve endpoints once each', () => {
+  it('covers the top page, the four long-lived articles and every GAS endpoint once each', () => {
     const names = TARGETS.map((t) => t.target);
     expect(new Set(names).size).toBe(names.length);
     expect(TARGETS.filter((t) => t.kind === 'page')).toHaveLength(1);
     expect(TARGETS.filter((t) => t.kind === 'article')).toHaveLength(4);
-    expect(TARGETS.filter((t) => t.kind === 'endpoint')).toHaveLength(12);
+    expect(TARGETS.filter((t) => t.kind === 'endpoint')).toHaveLength(33);
+    expect(TARGETS.filter((t) => t.kind === 'endpoint-text')).toHaveLength(1);
     for (const t of TARGETS) {
       expect(t.url).toMatch(/^https:\/\//);
     }
@@ -54,6 +55,23 @@ describe('judgeResult', () => {
         ms: 900,
         body: '<!DOCTYPE html><html><body>Access Denied</body></html>',
       }),
+    ).toBe(false);
+  });
+
+  it('reads a plain-text endpoint answer as healthy unless it is HTML', () => {
+    expect(
+      judgeResult({ kind: 'endpoint-text', status: 200, ms: 900, body: 'NG' }),
+    ).toBe(true);
+    expect(
+      judgeResult({
+        kind: 'endpoint-text',
+        status: 200,
+        ms: 900,
+        body: '<!DOCTYPE html><html><body>Access Denied</body></html>',
+      }),
+    ).toBe(false);
+    expect(
+      judgeResult({ kind: 'endpoint-text', status: 200, ms: 900, body: '' }),
     ).toBe(false);
   });
 
