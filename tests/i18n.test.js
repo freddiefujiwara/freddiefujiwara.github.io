@@ -6,7 +6,6 @@ import {
   flushPromises,
   indexHtml,
   i18nJs,
-  musicCountJs,
   snsCountJs,
   popularArticlesJs,
   MockIntersectionObserver,
@@ -35,7 +34,6 @@ const jsKeys = [
   'section.contact',
   'stuff.count',
   'popular.note',
-  'music.plays',
   'sns.totalLabel',
   'sns.asOf',
 ];
@@ -218,7 +216,7 @@ describe('言語の記録（ブログとの共有）', () => {
 describe('スイッチャー', () => {
   it('フッターに3言語への実リンクがあり、現在の言語が current になる', () => {
     const { document } = loadWithLang(null);
-    const links = [...document.querySelectorAll('[data-lang-link]')];
+    const links = [...document.querySelectorAll('footer [data-lang-link]')];
     expect(links.map((a) => a.getAttribute('data-lang-link'))).toEqual(['ja', 'en', 'zh']);
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/', '/en/', '/zh/']);
     expect(links.map((a) => a.textContent)).toEqual(['日本語', 'English', '中文']);
@@ -227,11 +225,11 @@ describe('スイッチャー', () => {
     expect(document.querySelector('[data-lang-link="en"]').classList.contains('current')).toBe(false);
   });
 
-  it('スイッチャーはフッターの中にだけあり、ヘッダー（ナビ）には無い', () => {
+  it('スイッチャーはナビにもフッターにもある', () => {
     const { document } = loadWithLang(null);
     expect(document.querySelectorAll('footer [data-lang-link]')).toHaveLength(3);
-    expect(document.querySelectorAll('.site-nav [data-lang-link]')).toHaveLength(0);
-    expect(document.querySelector('.site-nav .lang-switch')).toBeNull();
+    expect(document.querySelectorAll('.site-nav .lang-inline [data-lang-link]')).toHaveLength(3);
+    expect(document.querySelectorAll('.site-nav .lang-menu [data-lang-link]')).toHaveLength(3);
   });
 
   it('英語ページでは英語リンクが current になる', () => {
@@ -259,12 +257,6 @@ describe('動的スクリプトとの連携', () => {
           }),
       });
     }
-    if (url.includes('music-count')) {
-      return Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve({ count: 1234 }),
-      });
-    }
     if (url.includes('sns-count')) {
       return Promise.resolve({
         ok: true,
@@ -287,7 +279,6 @@ describe('動的スクリプトとの連携', () => {
     if (langAttr) page.document.documentElement.lang = langAttr;
     runI18n(page.window);
     runMain(page.window);
-    page.window.eval(musicCountJs);
     page.window.eval(snsCountJs);
     page.window.eval(popularArticlesJs);
     return page;
@@ -301,7 +292,6 @@ describe('動的スクリプトとの連携', () => {
     expect(card.querySelector('p').textContent).toBe(
       'Read 1,234 times in the last 28 days',
     );
-    expect(document.querySelector('.music-play-count').textContent).toBe('1,234 plays');
     expect(document.getElementById('stuff-count').textContent).toBe('3 items in total.');
     expect(document.querySelector('.sns-total-label').textContent).toBe(
       'Total followers (Instagram, YouTube)',
@@ -322,7 +312,6 @@ describe('動的スクリプトとの連携', () => {
     const card = document.querySelector('#articles .act-list .act');
     expect(card.querySelector('h3').textContent).toBe('記事A');
     expect(card.querySelector('p').textContent).toBe('最近 28 天已被阅读 1,234 次');
-    expect(document.querySelector('.music-play-count').textContent).toBe('播放 1,234 次');
     expect(document.getElementById('stuff-count').textContent).toBe('共公开 3 件物品。');
     expect(document.querySelector('.sns-total-label').textContent).toBe(
       '粉丝总数（Instagram、YouTube）',
