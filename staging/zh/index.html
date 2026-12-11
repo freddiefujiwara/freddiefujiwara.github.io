@@ -106,41 +106,10 @@
         .site-nav ul { justify-self: center; gap: 14px; }
         .site-nav ul a { font-size: 12.5px; }
       }
-      /* ヘッダーの言語切り替え。広い画面では3言語をピルで並べ、
-         狭い画面（≤768px）では現行言語だけを出すメニューに畳む。
-         リンクはフッターの .lang-switch と同じ data-lang-link 方式で、
-         言語の記録は /js/i18n.js が行う */
-      .nav-lang .lang-inline { display: flex; align-items: center; gap: 2px; }
-      .nav-lang .lang-inline a {
-        font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em;
-        color: var(--ink-3); padding: 4px 7px; border-radius: 999px; white-space: nowrap;
-        text-decoration: none; border-bottom: none;
-      }
-      .nav-lang .lang-inline a:hover { color: var(--ink); }
-      .nav-lang a.current { color: var(--accent); font-weight: 700; }
-      .nav-lang .lang-menu { display: none; position: relative; }
-      .nav-lang .lang-menu summary {
-        list-style: none; cursor: pointer; white-space: nowrap;
-        font-size: 12.5px; font-weight: 500; letter-spacing: 0.04em;
-        color: var(--ink-2); padding: 4px 7px; border-radius: 999px;
-      }
-      .nav-lang .lang-menu summary::-webkit-details-marker { display: none; }
-      .nav-lang .lang-menu-list {
-        position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
-        display: flex; flex-direction: column; gap: 2px; min-width: 96px;
-        padding: 6px; background: var(--surface); border: 1px solid var(--line);
-        border-radius: 8px; box-shadow: 0 4px 16px rgba(16, 11, 6, 0.12);
-      }
-      .nav-lang .lang-menu-list a {
-        font-size: 12.5px; font-weight: 500; color: var(--ink-2);
-        padding: 6px 10px; border-radius: 6px; white-space: nowrap;
-        text-decoration: none; border-bottom: none;
-      }
-      .nav-lang .lang-menu-list a:hover { background: var(--bg); color: var(--ink); }
-      @media (max-width: 768px) {
-        .nav-lang .lang-inline { display: none; }
-        .nav-lang .lang-menu { display: block; }
-      }
+      /* 「川口の歌」の累計再生回数（/js/music-count.json から流し込む。
+         取れなかった場合は空のままにして、余分な隙間も作らない） */
+      .music-play-count { color: var(--accent); font-size: 11px; font-weight: 700; margin-left: 5px; }
+      .music-play-count:empty { display: none; }
       @media (max-width: 560px) {
         .site-nav { grid-template-columns: 1fr auto; }
         .site-nav .brand { display: none; }
@@ -419,21 +388,7 @@
         <li class="nav-section"><a href="#contact" data-spy="contact" data-i18n="section.contact">信息交流</a></li>
         <li><a href="/blog/staging/zh/" data-i18n="nav.blog">博客</a></li>
         <li><a href="/everything-i-own/" data-i18n="nav.list">物品清单</a></li>
-        <li class="nav-lang">
-          <span class="lang-inline">
-            <a href="/staging/" data-lang-link="ja" class="">日本語</a>
-            <a href="/staging/en/" data-lang-link="en">English</a>
-            <a href="/staging/zh/" data-lang-link="zh" class="current" aria-current="page">中文</a>
-          </span>
-          <details class="lang-menu">
-            <summary><span data-i18n="lang.current">中文</span> ▾</summary>
-            <span class="lang-menu-list">
-              <a href="/staging/" data-lang-link="ja" class="">日本語</a>
-              <a href="/staging/en/" data-lang-link="en">English</a>
-              <a href="/staging/zh/" data-lang-link="zh" class="current" aria-current="page">中文</a>
-            </span>
-          </details>
-        </li>
+        <li><a href="/music/"><span data-i18n="nav.music">川口之歌</span> ♪<span class="music-play-count"></span></a></li>
       </ul>
     </nav>
 
@@ -748,6 +703,7 @@
     <script src="/staging/js/main.js"></script>
     <script src="/staging/js/web-vitals.iife.js"></script>
     <script src="/staging/js/web-vitals-ga.js"></script>
+    <script src="/staging/js/music-count.js"></script>
     <script src="/staging/js/sns-count.js"></script>
     <script src="/staging/js/popular-articles.js"></script>
   <!-- staging: ci build -->
