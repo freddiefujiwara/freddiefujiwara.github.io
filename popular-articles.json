@@ -4,7 +4,7 @@
     {
       "id": "1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title": "持ち物リスト",
-      "views": 301,
+      "views": 302,
       "href": "https://freddiefujiwara.com/blog/1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title_en": "Everything I Own",
       "title_zh": "装箱单"
@@ -18,20 +18,20 @@
       "title_zh": "川口县拥有超过57000名外国居民。日语入门志愿者课程第一期开课。"
     },
     {
+      "id": "1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
+      "title": "新フレームワーク e2e で、AIに毎朝サイトを探索（explore）してもらうことにしました",
+      "views": 154,
+      "href": "https://freddiefujiwara.com/blog/1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
+      "title_en": "I let AI explore my site every morning with e2e",
+      "title_zh": "我让AI每天早上用e2e探索我的网站"
+    },
+    {
       "id": "11Br8k9U1MowbWH7Spil-Jk1EeA3_4c7xQFaZTPOB6SA",
       "title": "AI時代、人間に残るのは「品質を守る」仕事だった｜Rakuten AI Technology Conference 2026参加レポート",
       "views": 148,
       "href": "https://freddiefujiwara.com/blog/11Br8k9U1MowbWH7Spil-Jk1EeA3_4c7xQFaZTPOB6SA",
       "title_en": "In the age of AI, the only jobs left for humans will be those that \"maintain quality\" | Rakuten AI Technology Conference 2026 Participation Report",
       "title_zh": "在人工智能时代，人类唯一剩下的工作将是“维护质量” | 2026乐天人工智能技术大会参会报告"
-    },
-    {
-      "id": "1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
-      "title": "新フレームワーク e2e で、AIに毎朝サイトを探索（explore）してもらうことにしました",
-      "views": 135,
-      "href": "https://freddiefujiwara.com/blog/1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
-      "title_en": "I let AI explore my site every morning with e2e",
-      "title_zh": "我让AI每天早上用e2e探索我的网站"
     },
     {
       "id": "17kCdnM0bcsVXNpTecmcZ2Z2kr0x2KvmJfh6Z1GqxAfw",
@@ -84,5 +84,5 @@
       "title_zh": "网站运营的幕后：主页的运营费，每月要付多少？"
     }
   ],
-  "updated_at": "2026-12-14T03:11:20.905Z"
+  "updated_at": "2026-12-14T09:43:16.941Z"
 }
