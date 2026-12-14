@@ -18,6 +18,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  buildSnsCountValues,
+  hasSameSnsCountValues,
+  normalizeSnsCounts,
+} from "./sns-count-snapshot.mjs";
 
 const FETCH_TIMEOUT_MS = 300_000;
 
@@ -312,102 +317,7 @@ export const refreshPopularArticlesJson = async ({
   return { refreshed: true, articles: payload.articles };
 };
 
-// The SNS accounts included in the hero's combined follower total:
-// the main and secondary Instagram accounts, Threads, YouTube, X
-// and TikTok.
-const SNS_COUNT_KEYS = ["instagram", "instagram_anemone", "threads", "youtube", "x", "tiktok"];
-
-// The Instagram-only metrics the hero also shows: the post count,
-// the last 30 days of views, and the non-follower share of those
-// views. The GAS snapshot carries them on its `instagram` object
-// (a nested `counts.instagram` object is accepted too, in case the
-// snapshot shape shifts). They are extracted independently of the
-// follower total and of each other: a missing or non-numeric value
-// stays null, so the caller omits it from sns-count.json and the
-// hero keeps its static fallback for that one stat.
-const SNS_INSTAGRAM_METRICS = ["media_count", "views_30d", "non_follower_pct", "reach_30d", "saves_30d"];
-
-const extractInstagramMetrics = (data) => {
-  const metrics = { media_count: null, views_30d: null, non_follower_pct: null, reach_30d: null, saves_30d: null };
-  const candidates = [];
-  if (data.instagram && typeof data.instagram === "object") {
-    candidates.push(data.instagram);
-  }
-  if (
-    data.counts &&
-    typeof data.counts === "object" &&
-    data.counts.instagram &&
-    typeof data.counts.instagram === "object"
-  ) {
-    candidates.push(data.counts.instagram);
-  }
-  for (const key of SNS_INSTAGRAM_METRICS) {
-    for (const source of candidates) {
-      const value = source[key];
-      if (typeof value === "number" && Number.isFinite(value)) {
-        metrics[key] = value;
-        break;
-      }
-    }
-  }
-  return metrics;
-};
-
-// The per-network follower breakdown shown in the small note under
-// the hero's combined total. Only the flat response shape carries
-// it — the older `counts` map and a ready-made `total` have no
-// per-network objects to read — so those responses yield null and
-// sns-count.json omits the breakdown entirely, leaving the note at
-// its static fallback. Each network is independently nullable.
-// Note the Instagram figure is the main account only: the total
-// above still adds the secondary account when the snapshot carries
-// it, but the owner wants the breakdown to describe the main
-// account, so anemone_cancer is deliberately not read here.
-const extractFollowersBreakdown = (data) => {
-  const number = (value) =>
-    typeof value === "number" && Number.isFinite(value) ? value : null;
-  const breakdown = {
-    instagram:
-      data.instagram && typeof data.instagram === "object"
-        ? number(data.instagram.freddiefujiwara)
-        : null,
-    youtube:
-      data.youtube && typeof data.youtube === "object"
-        ? number(data.youtube.subscribers)
-        : null,
-    threads:
-      data.threads && typeof data.threads === "object"
-        ? number(data.threads.followers)
-        : null,
-    x:
-      data.x && typeof data.x === "object"
-        ? number(data.x.followers)
-        : null,
-    tiktok:
-      data.tiktok && typeof data.tiktok === "object"
-        ? number(data.tiktok.followers)
-        : null,
-  };
-  return Object.values(breakdown).some((value) => value !== null)
-    ? breakdown
-    : null;
-};
-
-// Fetches the latest SNS follower snapshot from ga-gas's public
-// sns_counts action and reduces it to the combined total, plus the
-// Instagram-only metrics the hero shows alongside it. The GAS
-// side returns a flat response with one object per network
-// (youtube.subscribers, instagram.freddiefujiwara /
-// instagram.anemone_cancer, threads.followers, x.followers,
-// tiktok.followers);
-// networks that are missing or null are left out of the sum. A ready-made `total`
-// wins when present, and the older flat `counts` map is still
-// accepted for backward compatibility. Anything else is rejected
-// as malformed so a spec drift can never publish a wrong (or
-// partial but presented as complete) number. The endpoint URL is
-// passed in (the caller reads it from the GA_GAS_EXEC_URL
-// environment variable): the URL itself is a capability and is
-// never written into this repository.
+// Fetching is kept separate from the snapshot's wire and storage formats.
 export const fetchSnsCounts = async (apiUrl, fetchImpl = fetch) => {
   const separator = apiUrl.includes("?") ? "&" : "?";
   const response = await fetchImpl(`${apiUrl}${separator}action=sns_counts`, {
@@ -417,81 +327,7 @@ export const fetchSnsCounts = async (apiUrl, fetchImpl = fetch) => {
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} for sns_counts`);
   }
-  const data = await response.json();
-  if (!data || data.ok !== true) {
-    throw new Error("Malformed sns_counts response");
-  }
-  let total = null;
-  if (typeof data.total === "number" && Number.isFinite(data.total)) {
-    total = data.total;
-  } else {
-    let sum = 0;
-    let seen = false;
-    const add = (value) => {
-      if (typeof value === "number" && Number.isFinite(value)) {
-        sum += value;
-        seen = true;
-      }
-    };
-    if (data.counts && typeof data.counts === "object") {
-      for (const key of SNS_COUNT_KEYS) {
-        add(data.counts[key]);
-      }
-    }
-    if (!seen) {
-      // The flat shape ga-gas returns today: one object per
-      // network, each carrying its follower count under its own
-      // field name.
-      if (data.instagram && typeof data.instagram === "object") {
-        add(data.instagram.freddiefujiwara);
-        add(data.instagram.anemone_cancer);
-      }
-      if (data.threads && typeof data.threads === "object") {
-        add(data.threads.followers);
-      }
-      if (data.youtube && typeof data.youtube === "object") {
-        add(data.youtube.subscribers);
-      }
-      if (data.x && typeof data.x === "object") {
-        add(data.x.followers);
-      }
-      if (data.tiktok && typeof data.tiktok === "object") {
-        add(data.tiktok.followers);
-      }
-    }
-    if (seen) {
-      total = sum;
-    }
-  }
-  if (total === null) {
-    throw new Error("Malformed sns_counts response");
-  }
-  const updatedAt =
-    typeof data.fetched_at === "string"
-      ? data.fetched_at
-      : typeof data.updated_at === "string"
-        ? data.updated_at
-        : typeof data.collected_at === "string"
-          ? data.collected_at
-          : null;
-  // The site's total page views over the last 28 days, from the
-  // GA totals the GAS side collects (its blog_totals figure: a
-  // property-wide screenPageViews total with no page filter, so
-  // it covers the top page and the tools as well as the blog).
-  // Not an Instagram metric, so it rides on the top level of the
-  // response; missing or non-numeric stays null and the hero
-  // keeps its static fallback for this stat.
-  const siteViews28d =
-    typeof data.site_views_28d === "number" && Number.isFinite(data.site_views_28d)
-      ? data.site_views_28d
-      : null;
-  return {
-    total,
-    ...extractInstagramMetrics(data),
-    site_views_28d: siteViews28d,
-    followers_breakdown: extractFollowersBreakdown(data),
-    updated_at: updatedAt,
-  };
+  return normalizeSnsCounts(await response.json());
 };
 
 // Refreshes <outDir>/sns-count.json, the tiny file the top page
@@ -523,24 +359,7 @@ export const refreshSnsCountJson = async ({
     log(`sns-count.json: kept existing (${error.message})`);
     return { refreshed: false, reason: error.message };
   }
-  const values = { total: payload.total };
-  for (const key of SNS_INSTAGRAM_METRICS) {
-    if (typeof payload[key] === "number" && Number.isFinite(payload[key])) {
-      values[key] = payload[key];
-    }
-  }
-  // The site-views figure is not an Instagram metric, so it is
-  // not in SNS_INSTAGRAM_METRICS; carry it explicitly or the
-  // written file silently drops it.
-  if (
-    typeof payload.site_views_28d === "number" &&
-    Number.isFinite(payload.site_views_28d)
-  ) {
-    values.site_views_28d = payload.site_views_28d;
-  }
-  if (payload.followers_breakdown) {
-    values.followers_breakdown = payload.followers_breakdown;
-  }
+  const values = buildSnsCountValues(payload);
   const target = join(outDir, "sns-count.json");
   let previous = null;
   if (existsSync(target)) {
@@ -550,26 +369,7 @@ export const refreshSnsCountJson = async ({
       previous = null;
     }
   }
-  const numberKeys = ["total", ...SNS_INSTAGRAM_METRICS, "site_views_28d"];
-  const breakdownOf = (obj) =>
-    obj && typeof obj.followers_breakdown === "object"
-      ? obj.followers_breakdown
-      : null;
-  const breakdownKeys = ["instagram", "youtube", "threads", "x", "tiktok"];
-  const nextBreakdown = breakdownOf(values);
-  const previousBreakdown = breakdownOf(previous);
-  const breakdownUnchanged =
-    (nextBreakdown === null && previousBreakdown === null) ||
-    (nextBreakdown !== null &&
-      previousBreakdown !== null &&
-      breakdownKeys.every(
-        (key) => (previousBreakdown[key] ?? null) === (nextBreakdown[key] ?? null),
-      ));
-  const unchanged =
-    previous !== null &&
-    numberKeys.every((key) => (previous[key] ?? null) === (values[key] ?? null)) &&
-    breakdownUnchanged;
-  if (unchanged) {
+  if (hasSameSnsCountValues(previous, values)) {
     log(`unchanged: sns-count.json (total=${payload.total})`);
     return { refreshed: false, reason: "numbers unchanged" };
   }
