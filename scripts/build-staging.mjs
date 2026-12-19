@@ -94,6 +94,10 @@ export function transformHtml(html) {
   // staging and reads the production /popular-articles.json by
   // absolute path.
   out = out.replace('src="/js/popular-articles.js"', 'src="/staging/js/popular-articles.js"');
+  // WebMCP（AI エージェント向けの読み取り専用ツール）も GA ではない
+  // ので残し、ステージングの JS を読むようにパスだけ付け替える。
+  out = out.replace('src="/js/webmcp.js"', 'src="/staging/js/webmcp.js"');
+  out = out.replace('src="/js/webmcp-tools.js"', 'src="/staging/js/webmcp-tools.js"');
   // Same for the i18n dictionary: not analytics, stays on staging so
   // the language switcher works there exactly as in production.
   out = out.replace('src="/js/i18n.js"', 'src="/staging/js/i18n.js"');
