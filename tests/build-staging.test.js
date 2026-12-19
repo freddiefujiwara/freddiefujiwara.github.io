@@ -22,6 +22,8 @@ const sample = `<!doctype html>
     <script src="/js/web-vitals-ga.js"></script>
     <script src="/js/sns-count.js"></script>
     <script src="/js/popular-articles.js"></script>
+    <script src="/js/webmcp.js"></script>
+    <script src="/js/webmcp-tools.js"></script>
   </body>
 </html>`;
 
@@ -47,6 +49,12 @@ describe('transformHtml', () => {
 
   it('人気記事スクリプトも GA ではないので残し、パスだけ付け替える', () => {
     expect(out).toContain('src="/staging/js/popular-articles.js"');
+  });
+
+  it('WebMCP のスクリプトも GA ではないので残し、パスだけ付け替える', () => {
+    expect(out).toContain('src="/staging/js/webmcp.js"');
+    expect(out).toContain('src="/staging/js/webmcp-tools.js"');
+    expect(out).not.toContain('src="/js/webmcp');
   });
 
   it('i18n 辞書スクリプトも GA ではないので残し、パスだけ付け替える', () => {

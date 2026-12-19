@@ -106,6 +106,17 @@ Currently, I work at Rakuten as a Senior Manager, where I lead a team focused on
 
 ---
 
+## For AI Agents (WebMCP)
+
+The top page offers read-only [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tools, so an AI agent in the browser can read it without clicking (`public/js/webmcp.js`, `public/js/webmcp-tools.js`). They return what the page shows, in the page's language, and make no extra requests. WebMCP is a Chrome origin trial: it works with the Chrome flag or an origin-trial token, and nothing changes in other browsers.
+
+*   `get_site_profile`: name, tagline, location, profile facts and the headline numbers
+*   `list_profile_links`: links by group (activity, site, sns, reviews, profile, tools)
+*   `list_popular_articles`: the most-read blog articles with their view note
+*   `list_series_posts`: recent posts of the blog series, with dates
+
+---
+
 ## Links
 
 *   **Website:** [freddiefujiwara.com](https://freddiefujiwara.com/)
