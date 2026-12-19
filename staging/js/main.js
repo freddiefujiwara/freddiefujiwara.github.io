@@ -56,13 +56,11 @@
 
   var links = document.querySelectorAll(".site-nav a[data-spy]");
   var SECTION_TITLES = { about: "プロフィール", activity: "活動・発信", contact: "情報交換" };
-  var currentId = "top";
   var STATIC_BASE_TITLE = document.title;
   function baseTitle() {
     return i18n ? i18n.t("title") : STATIC_BASE_TITLE;
   }
   function setCurrent(id) {
-    currentId = id;
     links.forEach(function (l) {
       l.classList.toggle("active", l.getAttribute("data-spy") === id);
     });
