@@ -2,14 +2,6 @@
   "days": 28,
   "articles": [
     {
-      "id": "1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
-      "title": "持ち物リスト",
-      "views": 217,
-      "href": "https://freddiefujiwara.com/blog/1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
-      "title_en": "Everything I Own",
-      "title_zh": "装箱单"
-    },
-    {
       "id": "1YHX8kZFZL7vxHgXoVZBA7zh_EapHOUjclcjuC8yeMxo",
       "title": "e2eミートアップ初回に行ってきました。自然言語でテストを書く、という話",
       "views": 214,
@@ -24,6 +16,14 @@
       "href": "https://freddiefujiwara.com/blog/1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
       "title_en": "I let AI explore my site every morning with e2e",
       "title_zh": "我让AI每天早上用e2e探索我的网站"
+    },
+    {
+      "id": "1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
+      "title": "持ち物リスト",
+      "views": 201,
+      "href": "https://freddiefujiwara.com/blog/1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
+      "title_en": "Everything I Own",
+      "title_zh": "装箱单"
     },
     {
       "id": "1HiVJ9-4VBECfQejyBuClhavSrfLCcfoRqmhp14wUSck",
@@ -84,5 +84,5 @@
       "title_zh": "网站运营的幕后：主页的运营费，每月要付多少？"
     }
   ],
-  "updated_at": "2026-12-22T13:26:50.730Z"
+  "updated_at": "2026-12-22T22:43:46.929Z"
 }
