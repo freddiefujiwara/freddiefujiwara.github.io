@@ -4,7 +4,7 @@
     {
       "id": "1YHX8kZFZL7vxHgXoVZBA7zh_EapHOUjclcjuC8yeMxo",
       "title": "e2eミートアップ初回に行ってきました。自然言語でテストを書く、という話",
-      "views": 217,
+      "views": 218,
       "href": "https://freddiefujiwara.com/blog/1YHX8kZFZL7vxHgXoVZBA7zh_EapHOUjclcjuC8yeMxo",
       "title_en": "I attended the first e2e meetup on December 15, 2026. The topic was writing tests in natural language.",
       "title_zh": "我参加了2026年12月15日举行的第一次端到端测试交流会。主题是用自然语言编写测试。"
@@ -12,7 +12,7 @@
     {
       "id": "1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
       "title": "新フレームワーク e2e で、AIに毎朝サイトを探索（explore）してもらうことにしました",
-      "views": 210,
+      "views": 215,
       "href": "https://freddiefujiwara.com/blog/1R-BoizvUTcGNXG7pA_IdyJHG98QN-oUdusydPF7u4Dw",
       "title_en": "I let AI explore my site every morning with e2e",
       "title_zh": "我让AI每天早上用e2e探索我的网站"
@@ -28,7 +28,7 @@
     {
       "id": "1HiVJ9-4VBECfQejyBuClhavSrfLCcfoRqmhp14wUSck",
       "title": "Muse・Dot・instinct、AI同士が仕事を頼み合えるようになりました",
-      "views": 143,
+      "views": 144,
       "href": "https://freddiefujiwara.com/blog/1HiVJ9-4VBECfQejyBuClhavSrfLCcfoRqmhp14wUSck",
       "title_en": "Muse, Dot, and Instinct: AI can now request tasks from each other.",
       "title_zh": "Muse、Dot 和 Instinct：人工智能现在可以互相请求任务。"
@@ -36,7 +36,7 @@
     {
       "id": "17kCdnM0bcsVXNpTecmcZ2Z2kr0x2KvmJfh6Z1GqxAfw",
       "title": "Muse・Dot・Instinct、結局どれがいいの？",
-      "views": 143,
+      "views": 144,
       "href": "https://freddiefujiwara.com/blog/17kCdnM0bcsVXNpTecmcZ2Z2kr0x2KvmJfh6Z1GqxAfw",
       "title_en": "Muse, Dot, or Instinct: which one is best?",
       "title_zh": "Muse、Dot、Instinct，到底哪个好？"
@@ -84,5 +84,5 @@
       "title_zh": "网站运营的幕后：主页的运营费，每月要付多少？"
     }
   ],
-  "updated_at": "2026-12-24T04:47:34.679Z"
+  "updated_at": "2026-12-24T13:12:12.638Z"
 }
