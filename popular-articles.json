@@ -44,6 +44,14 @@
   ],
   "series": [
     {
+      "id": "16F-rSVR-0Zrfq_lp4I_oGEo3UScTXeH_AFIkHrpPgHE",
+      "title": "サイト運営の裏側：AIが増えても開発が速くならない。複数AIで開発を進めるには",
+      "date": "2026-12-26",
+      "href": "https://freddiefujiwara.com/blog/16F-rSVR-0Zrfq_lp4I_oGEo3UScTXeH_AFIkHrpPgHE",
+      "title_en": "Behind the Scenes of Website Operation: Development Doesn't Speed ​​Up Even with More AI. How to Advance Development with Multiple AIs",
+      "title_zh": "网站运营幕后揭秘：即使人工智能应用更多，开发速度也并未提升。如何利用多重人工智能加速开发？"
+    },
+    {
       "id": "1CNyvZ-ONsWRG3TNKOMCmqvx8VeXVbuDHzGr-6n1GjTI",
       "title": "サイト運営の裏側：リンクカードが文字化けした日",
       "date": "2026-11-16",
@@ -74,15 +82,7 @@
       "href": "https://freddiefujiwara.com/blog/10czzsDKE8poqEk-1sQzqQSn8zXFDPPTLyC9V_TzyxoQ",
       "title_en": "Behind the Scenes of Website Operation: We'll show you the dashboard (a screen that summarizes the numbers).",
       "title_zh": "网站运营幕后：我们将向您展示仪表盘（一个汇总数字的屏幕）。"
-    },
-    {
-      "id": "1egcvG9FvC232mYN--ZYr7nH65uVPDT5QgUlNhAGAm-w",
-      "title": "サイト運営の裏側：ホームページの運用費、月いくら払っていますか？",
-      "date": "2026-11-07",
-      "href": "https://freddiefujiwara.com/blog/1egcvG9FvC232mYN--ZYr7nH65uVPDT5QgUlNhAGAm-w",
-      "title_en": "Behind the Scenes of Website Management: How much do you pay per month for website maintenance?",
-      "title_zh": "网站运营的幕后：主页的运营费，每月要付多少？"
     }
   ],
-  "updated_at": "2026-12-25T13:00:26.116Z"
+  "updated_at": "2026-12-25T22:27:27.844Z"
 }
