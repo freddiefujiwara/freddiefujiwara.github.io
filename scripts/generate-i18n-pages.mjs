@@ -139,23 +139,30 @@ export function ogImageTitle(i18nJs, lang) {
 
 // Fetches ogp-en.png / ogp-zh.png from the OGP generator into
 // publicDir (next to the Japanese ogp.png the deploy step writes).
+// The generator answers with the export URL of the finished PNG
+// (format=url) instead of the base64 body; the bytes are read from that
+// URL, so the image never travels through the JSON response.
 export async function fetchOgImages(publicDir, fetchImpl = fetch) {
   const i18nJs = readFileSync(join(publicDir, "js", "i18n.js"), "utf8");
   const written = [];
   for (const lang of I18N_LANGS) {
     const title = ogImageTitle(i18nJs, lang);
     const response = await fetchImpl(
-      `${OGP_API_URL}?t=${encodeURIComponent(title)}`
+      `${OGP_API_URL}?t=${encodeURIComponent(title)}&format=url`
     );
     if (!response.ok) {
       throw new Error(`OGP generator responded with HTTP ${response.status}`);
     }
     const data = await response.json();
-    if (!data || typeof data.png !== "string" || !data.png) {
-      throw new Error("OGP generator returned no png");
+    if (!data || typeof data.url !== "string" || !data.url) {
+      throw new Error("OGP generator returned no url");
+    }
+    const image = await fetchImpl(data.url);
+    if (!image.ok) {
+      throw new Error(`OGP image responded with HTTP ${image.status}`);
     }
     const target = join(publicDir, `ogp-${lang}.png`);
-    writeFileSync(target, Buffer.from(data.png, "base64"));
+    writeFileSync(target, Buffer.from(await image.arrayBuffer()));
     written.push(target);
   }
   return written;

@@ -232,7 +232,7 @@ describe('言語別 OGP 画像', () => {
     expect(ogImageTitle(i18nJs, 'ja')).toBe('川口を、歩く。');
   });
 
-  it('fetchOgImages は生成 API に各言語の見出しを渡し、PNG を書く', async () => {
+  it('fetchOgImages は生成 API に各言語の見出しを渡し、返った URL から PNG を書く', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'i18n-ogp-'));
     try {
       writeFileSync(path.join(dir, 'dummy'), '');
@@ -240,20 +240,33 @@ describe('言語別 OGP 画像', () => {
       mkdirSync(path.join(dir, 'js'), { recursive: true });
       writeFileSync(path.join(dir, 'js', 'i18n.js'), i18nJs);
       const urls = [];
-      const pngBase64 = Buffer.from('fake-png').toString('base64');
+      const pngBytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
       const fetchImpl = (url) => {
         urls.push(url);
+        if (url.startsWith('https://export.test/')) {
+          return Promise.resolve({
+            ok: true,
+            arrayBuffer: () => Promise.resolve(pngBytes.buffer),
+          });
+        }
+        const title = new URL(url).searchParams.get('t');
         return Promise.resolve({
           ok: true,
-          json: () => Promise.resolve({ png: pngBase64 }),
+          json: () =>
+            Promise.resolve({ url: `https://export.test/${encodeURIComponent(title)}` }),
         });
       };
       const written = await fetchOgImages(dir, fetchImpl);
       expect(written).toHaveLength(2);
-      expect(readFileSync(path.join(dir, 'ogp-en.png'), 'utf8')).toBe('fake-png');
-      expect(readFileSync(path.join(dir, 'ogp-zh.png'), 'utf8')).toBe('fake-png');
+      expect(readFileSync(path.join(dir, 'ogp-en.png'))).toEqual(Buffer.from(pngBytes));
+      expect(readFileSync(path.join(dir, 'ogp-zh.png'))).toEqual(Buffer.from(pngBytes));
+      expect(urls).toHaveLength(4);
       expect(urls[0]).toContain(`t=${encodeURIComponent('Walking Kawaguchi.')}`);
-      expect(urls[1]).toContain(`t=${encodeURIComponent('行走川口。')}`);
+      expect(urls[0]).toContain('format=url');
+      expect(urls[1]).toBe(`https://export.test/${encodeURIComponent('Walking Kawaguchi.')}`);
+      expect(urls[2]).toContain(`t=${encodeURIComponent('行走川口。')}`);
+      expect(urls[2]).toContain('format=url');
+      expect(urls[3]).toBe(`https://export.test/${encodeURIComponent('行走川口。')}`);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
