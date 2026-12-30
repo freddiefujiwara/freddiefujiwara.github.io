@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f4f8fa"/>
+  <rect x="90" y="90" width="340" height="340" rx="70" fill="#446C89"/>
+  <circle cx="260" cy="250" r="100" fill="#ffffff"/>
+  <circle cx="220" cy="230" r="15" fill="#22303a"/>
+  <circle cx="300" cy="230" r="15" fill="#22303a"/>
+  <path d="M215 285 Q260 330 305 285" fill="none" stroke="#22303a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="200" cy="285" r="15" fill="#f3c6c6"/>
+  <circle cx="320" cy="285" r="15" fill="#f3c6c6"/>
+  <rect x="180" y="380" width="160" height="20" rx="10" fill="#ffffff"/>
+  <text x="490" y="280" font-family="sans-serif" font-size="92" font-weight="700" fill="#22303a">faceboard</text>
+  <text x="495" y="350" font-family="sans-serif" font-size="40" fill="#446C89">A local display with a face.</text>
+  <text x="495" y="415" font-family="sans-serif" font-size="30" fill="#5a6e7d">freddiefujiwara.com/faceboard</text>
+</svg>

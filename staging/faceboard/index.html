@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="faceboard — 顔のある、ローカル表示面。顔・字幕・ボタンを全画面に表示する、ローカル専用の小さな表示サーバーです。" />
+<meta property="og:title" content="faceboard｜顔のある、ローカル表示面。" />
+<meta property="og:description" content="顔・字幕・ボタンを全画面に表示する、ローカル専用の小さな表示サーバー。" />
+<meta property="og:url" content="https://freddiefujiwara.com/faceboard/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://freddiefujiwara.com/faceboard/ogp.svg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="faceboard" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://freddiefujiwara.com/faceboard/ogp.svg" />
+<link rel="icon" href="/faceboard/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/faceboard/logo.svg" />
+<title>faceboard｜顔のある、ローカル表示面。</title>
+<style>
+:root{--blue:#446C89;--blue-dark:#2f4d63;--ink:#22303a;--muted:#5a6e7d;--line:#d7e2ea;--soft:#eef4f8;--bg:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+.brand img{width:36px;height:36px;border-radius:9px}
+.nav nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+.lang{display:flex;gap:4px}.lang button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;cursor:pointer;font:inherit;font-size:13px;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:64px 0 56px}
+.hero .logo{width:84px;height:84px;border-radius:20px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.25;margin:18px 0 12px;letter-spacing:.01em}
+.lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;border:2px solid var(--blue)}
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:var(--blue-dark);text-decoration:none}
+.btn.ghost{color:var(--blue);background:#fff}.btn.ghost:hover{background:var(--soft);text-decoration:none}
+.mock{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 18px 40px rgba(68,108,137,.16)}
+.screen{position:relative;background:#fff;border-radius:16px;aspect-ratio:1200/675;overflow:hidden;border:1px solid var(--line)}
+.screen .face{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:34%}
+.card{position:absolute;left:5%;top:8%;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:clamp(11px,1.8vw,15px);line-height:1.5}
+.card b{font-size:1.5em;color:var(--blue-dark)}
+.caption{position:absolute;left:5%;right:18%;bottom:6%;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-size:clamp(12px,2vw,17px);font-weight:700}
+.mic{position:absolute;right:4%;bottom:5%;width:11%;aspect-ratio:1;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.mic svg{width:55%}
+.status{position:absolute;right:5%;top:7%;color:var(--blue);font-weight:700;font-size:clamp(11px,1.8vw,14px)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4vw,32px);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.feature h3{margin:0 0 6px;font-size:17px;color:var(--blue-dark)}.feature p{margin:0;color:var(--muted);font-size:14.5px}
+pre{background:#22303a;color:#eef4f8;border-radius:14px;padding:18px 20px;overflow-x:auto;font-size:14px;line-height:1.7}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--blue-dark);white-space:nowrap}
+details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin:8px 0 2px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer img{width:28px;height:28px;border-radius:7px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:40px 0}.grid{grid-template-columns:1fr}.nav nav{display:none}.lang{margin-left:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="/faceboard/"><img src="/faceboard/logo.svg" alt="faceboard logo" />faceboard</a>
+<nav>
+<a href="#features" data-i18n="nav.features">特徴</a>
+<a href="#usage" data-i18n="nav.usage">使い方</a>
+<a href="#packages" data-i18n="nav.packages">パッケージ</a>
+<a href="#faq">FAQ</a>
+</nav>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="ja" aria-pressed="true">日本語</button>
+<button type="button" data-lang="en" aria-pressed="false">English</button>
+<button type="button" data-lang="zh" aria-pressed="false">中文</button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<img class="logo" src="/faceboard/logo.svg" alt="faceboard logo" />
+<h1 data-i18n="hero.title">顔のある、ローカル表示面。</h1>
+<p class="lead" data-i18n="hero.lead">faceboardは、顔・字幕・ボタンを全画面に表示する、ローカル専用の小さな表示サーバーです。天気や予定、地図やレシピを、話しかけられる相手の顔と一緒に大きく出せます。</p>
+<div class="cta">
+<a class="btn primary" href="https://github.com/freddiefujiwara/faceboard">GitHub</a>
+<a class="btn ghost" href="https://www.npmjs.com/package/faceboard">npm</a>
+</div>
+</div>
+<div class="mock" aria-hidden="true"><div class="screen">
+<div class="card"><span data-i18n="mock.weather">今日の天気</span><br /><b>18℃</b> <span data-i18n="mock.sunny">晴れ</span></div>
+<div class="status" data-i18n="mock.idle">待機中</div>
+<svg class="face" viewBox="0 0 128 128"><circle cx="64" cy="60" r="52" fill="#fff" stroke="#b9cdd9" stroke-width="5"/><circle cx="46" cy="54" r="6" fill="#22303a"/><circle cx="82" cy="54" r="6" fill="#22303a"/><path d="M47 76 Q64 91 81 76" fill="none" stroke="#22303a" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="70" r="6" fill="#f3c6c6"/><circle cx="92" cy="70" r="6" fill="#f3c6c6"/></svg>
+<div class="caption" data-i18n="mock.caption">今日の予定は3件あります。</div>
+<div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+</div></div>
+</div>
+
+<section id="features">
+<h2 data-i18n="features.title">特徴</h2>
+<p class="sub" data-i18n="features.sub">表示に徹する、小さくて確実な部品です。</p>
+<div class="grid">
+<div class="feature"><h3 data-i18n="f1.t">顔・字幕・ボタン</h3><p data-i18n="f1.p">起きている顔、読みやすい字幕、大きく押しやすいボタンを全画面に表示します。待機中・発話中の状態も画面で分かります。</p></div>
+<div class="feature"><h3 data-i18n="f2.t">何でも全画面に</h3><p data-i18n="f2.p">天気・予定・地図・レシピなどを、1200×675のキャンバスいっぱいに大きく表示できます。</p></div>
+<div class="feature"><h3 data-i18n="f3.t">Board JSON v1</h3><p data-i18n="f3.p">図はBoard JSON v1形式のJSONで渡します。矩形・文字・線・画像を組み合わせて描けます。</p></div>
+<div class="feature"><h3 data-i18n="f4.t">ローカル専用</h3><p data-i18n="f4.p">127.0.0.1でのみ待ち受け、ログインは不要です。外のネットワークには公開されません。</p></div>
+<div class="feature"><h3 data-i18n="f5.t">SSEで即時反映</h3><p data-i18n="f5.p">表示の更新はServer-Sent Eventsで即座に画面へ届きます。再読み込みは要りません。</p></div>
+<div class="feature"><h3 data-i18n="f6.t">ボタンはCLIで受ける</h3><p data-i18n="f6.p">画面のボタン押下はCLIで待ち受けられます。Yes／Noのような簡単な受け答えに使えます。</p></div>
+</div>
+</section>
+
+<section id="usage">
+<h2 data-i18n="usage.title">使い方</h2>
+<p class="sub" data-i18n="usage.sub">Node.js 22以上で、インストールなしに起動できます。</p>
+<pre><code># <span data-i18n="usage.c1">起動する（既定ポート2525）</span>
+npx faceboard
+
+# <span data-i18n="usage.c2">画面に表示する</span>
+faceboard show board.json
+
+# <span data-i18n="usage.c3">ボタン押下を待つ</span>
+faceboard wait
+
+# <span data-i18n="usage.c4">待機画面に戻す</span>
+faceboard idle</code></pre>
+</section>
+
+<section id="packages">
+<h2 data-i18n="packages.title">パッケージ</h2>
+<p class="sub" data-i18n="packages.sub">表示面と、その周りの部品です。</p>
+<table>
+<tr><th>faceboard</th><td data-i18n="p1">表示サーバー本体。顔・字幕・ボタンとBoard JSONの描画。</td><td><a href="https://www.npmjs.com/package/faceboard">npm</a> / <a href="https://github.com/freddiefujiwara/faceboard">GitHub</a></td></tr>
+<tr><th>faceboard-ui</th><td data-i18n="p2">待機・発話中の初期画面と、天気などのカード表示。</td><td><a href="https://www.npmjs.com/package/faceboard-ui">npm</a> / <a href="https://github.com/freddiefujiwara/faceboard-ui">GitHub</a></td></tr>
+<tr><th>board-json-ui</th><td data-i18n="p3">Board JSONを描くためのUI部品と、AI向けの手順書。</td><td><a href="https://www.npmjs.com/package/board-json-ui">npm</a> / <a href="https://github.com/freddiefujiwara/board-json-ui">GitHub</a></td></tr>
+<tr><th>faceboard-muse</th><td data-i18n="p4">Museとの音声通話をつなぎ、マイクボタンと字幕を出す連携部品。</td><td><a href="https://www.npmjs.com/package/faceboard-muse">npm</a> / <a href="https://github.com/freddiefujiwara/faceboard-muse">GitHub</a></td></tr>
+</table>
+</section>
+
+<section id="spec">
+<h2 data-i18n="spec.title">仕様</h2>
+<table>
+<tr><th data-i18n="spec.runtime">実行環境</th><td>Node.js 22+</td></tr>
+<tr><th data-i18n="spec.port">既定ポート</th><td>2525（127.0.0.1）</td></tr>
+<tr><th data-i18n="spec.canvas">キャンバス</th><td>1200 × 675</td></tr>
+<tr><th data-i18n="spec.format">図の形式</th><td>Board JSON v1</td></tr>
+<tr><th data-i18n="spec.update">更新方式</th><td>Server-Sent Events（SSE）</td></tr>
+</table>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary data-i18n="q1">LANやインターネットに公開できますか？</summary><p data-i18n="a1">できません。faceboardは127.0.0.1でのみ待ち受けるローカル専用の表示面です。同じ端末のブラウザで開いて使います。</p></details>
+<details><summary data-i18n="q2">音声で話しかける機能はありますか？</summary><p data-i18n="a2">音声の聞き取りと返答はHey Muse側が担当します。faceboardは顔・字幕・ボタンの表示に徹し、faceboard-museがその間をつなぎます。</p></details>
+<details><summary data-i18n="q3">ログインは必要ですか？</summary><p data-i18n="a3">不要です。ローカル専用のため、アカウントも鍵もなしで起動できます。</p></details>
+<details><summary data-i18n="q4">どんな画面で使えますか？</summary><p data-i18n="a4">ブラウザが動く画面なら使えます。タブレットや小さなPCを常設の表示面にする使い方が合います。</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+<img src="/faceboard/logo.svg" alt="" />
+<span>faceboard</span>
+<a href="https://freddiefujiwara.com/" data-i18n="footer.top">freddiefujiwara.com トップへ</a>
+<a href="https://github.com/freddiefujiwara/faceboard">GitHub</a>
+</div></footer>
+
+<script>
+const I18N = {
+  ja: { title: "faceboard｜顔のある、ローカル表示面。", desc: "faceboard — 顔のある、ローカル表示面。顔・字幕・ボタンを全画面に表示する、ローカル専用の小さな表示サーバーです。" },
+  en: {
+    title: "faceboard — A local display with a face.",
+    desc: "faceboard is a small, local-only display server that shows a face, captions, and buttons full-screen.",
+    "nav.features": "Features", "nav.usage": "Usage", "nav.packages": "Packages",
+    "hero.title": "A local display with a face.",
+    "hero.lead": "faceboard is a small, local-only display server that shows a face, captions, and buttons full-screen — weather, schedules, maps, and recipes, large and clear, next to a face you can talk to.",
+    "mock.weather": "Today's weather", "mock.sunny": "Sunny", "mock.idle": "Idle",
+    "mock.caption": "You have three things on today.",
+    "features.title": "Features", "features.sub": "A small, dependable part that only does display.",
+    "f1.t": "Face, captions, buttons", "f1.p": "An awake face, readable captions, and large, easy-to-press buttons, full-screen. Idle and speaking states are visible at a glance.",
+    "f2.t": "Anything, full-screen", "f2.p": "Weather, schedules, maps, and recipes fill the whole 1200×675 canvas.",
+    "f3.t": "Board JSON v1", "f3.p": "Boards are passed as Board JSON v1 — rectangles, text, lines, and images combined into a picture.",
+    "f4.t": "Local only", "f4.p": "It listens on 127.0.0.1 only and needs no login. Nothing is exposed to the outside network.",
+    "f5.t": "Instant updates over SSE", "f5.p": "Display updates reach the screen immediately via Server-Sent Events. No reloads.",
+    "f6.t": "Buttons via CLI", "f6.p": "Button presses on screen can be awaited from the CLI — handy for simple Yes/No exchanges.",
+    "usage.title": "Usage", "usage.sub": "Runs on Node.js 22 or later, with no install step.",
+    "usage.c1": "Start it (default port 2525)", "usage.c2": "Show a board", "usage.c3": "Wait for a button press", "usage.c4": "Back to the idle screen",
+    "packages.title": "Packages", "packages.sub": "The display surface and the parts around it.",
+    "p1": "The display server itself: face, captions, buttons, and Board JSON rendering.",
+    "p2": "Idle and speaking start screens, plus cards such as weather.",
+    "p3": "UI parts for drawing Board JSON, with instructions written for AI agents.",
+    "p4": "Connects a Muse voice call, providing the mic button and captions.",
+    "spec.title": "Specifications", "spec.runtime": "Runtime", "spec.port": "Default port",
+    "spec.canvas": "Canvas", "spec.format": "Board format", "spec.update": "Updates",
+    "q1": "Can I expose it on my LAN or the internet?",
+    "a1": "No. faceboard listens on 127.0.0.1 only. Open it in a browser on the same device.",
+    "q2": "Does it listen to my voice?",
+    "a2": "Listening and replying are handled by Hey Muse. faceboard sticks to showing the face, captions, and buttons, and faceboard-muse connects the two.",
+    "q3": "Do I need to log in?",
+    "a3": "No. It is local-only, so it starts with no account and no keys.",
+    "q4": "What screens can I use?",
+    "a4": "Any screen with a browser. A tablet or small PC as an always-on display works well.",
+    "footer.top": "Back to freddiefujiwara.com"
+  },
+  zh: {
+    title: "faceboard｜有脸的本地显示面。",
+    desc: "faceboard 是一个仅限本地的小型显示服务器，全屏显示脸、字幕和按钮。",
+    "nav.features": "特点", "nav.usage": "用法", "nav.packages": "软件包",
+    "hero.title": "有脸的本地显示面。",
+    "hero.lead": "faceboard 是一个仅限本地的小型显示服务器，全屏显示脸、字幕和按钮。天气、日程、地图、菜谱，都可以和一张能对话的脸一起大而清楚地显示。",
+    "mock.weather": "今日天气", "mock.sunny": "晴", "mock.idle": "待机中",
+    "mock.caption": "今天有三项安排。",
+    "features.title": "特点", "features.sub": "只负责显示的小而可靠的部件。",
+    "f1.t": "脸、字幕、按钮", "f1.p": "醒着的脸、易读的字幕、大而好按的按钮，全屏显示。待机与说话状态一目了然。",
+    "f2.t": "什么都能全屏", "f2.p": "天气、日程、地图、菜谱，铺满 1200×675 的画布。",
+    "f3.t": "Board JSON v1", "f3.p": "画面以 Board JSON v1 形式传入，由矩形、文字、线条和图片组合而成。",
+    "f4.t": "仅限本地", "f4.p": "只监听 127.0.0.1，无需登录，不对外公开。",
+    "f5.t": "SSE 即时反映", "f5.p": "显示更新通过 Server-Sent Events 立刻到达屏幕，无需刷新。",
+    "f6.t": "按钮用 CLI 接收", "f6.p": "可以在 CLI 等待屏幕按钮的按下，适合 Yes／No 这样的简单问答。",
+    "usage.title": "用法", "usage.sub": "Node.js 22 以上，无需安装即可启动。",
+    "usage.c1": "启动（默认端口 2525）", "usage.c2": "显示画面", "usage.c3": "等待按钮按下", "usage.c4": "回到待机画面",
+    "packages.title": "软件包", "packages.sub": "显示面和它周围的部件。",
+    "p1": "显示服务器本体：脸、字幕、按钮与 Board JSON 绘制。",
+    "p2": "待机与说话时的初始画面，以及天气等卡片显示。",
+    "p3": "绘制 Board JSON 的 UI 部件，和写给 AI 的说明书。",
+    "p4": "连接 Muse 语音通话，提供麦克风按钮和字幕。",
+    "spec.title": "规格", "spec.runtime": "运行环境", "spec.port": "默认端口",
+    "spec.canvas": "画布", "spec.format": "画面格式", "spec.update": "更新方式",
+    "q1": "可以公开到局域网或互联网吗？",
+    "a1": "不可以。faceboard 只监听 127.0.0.1，是仅限本地的显示面，在同一设备的浏览器中打开使用。",
+    "q2": "有语音对话功能吗？",
+    "a2": "听和回答由 Hey Muse 负责。faceboard 只负责显示脸、字幕和按钮，faceboard-muse 连接两者。",
+    "q3": "需要登录吗？",
+    "a3": "不需要。仅限本地，没有账号和密钥也能启动。",
+    "q4": "可以在什么屏幕上用？",
+    "a4": "能运行浏览器的屏幕都可以。把平板或小电脑当作常开的显示面很合适。",
+    "footer.top": "回到 freddiefujiwara.com 首页"
+  }
+};
+const originals = new Map();
+document.querySelectorAll("[data-i18n]").forEach((el) => originals.set(el, el.textContent));
+function setLang(lang) {
+  const dict = I18N[lang] || I18N.ja;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.title = dict.title;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute("content", dict.desc);
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.setAttribute("content", dict.title);
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.setAttribute("content", dict.desc);
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = dict[key] ?? originals.get(el);
+  });
+  document.querySelectorAll(".lang button").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("faceboard-lang", lang); } catch (e) { /* private mode */ }
+}
+document.querySelectorAll(".lang button").forEach((b) =>
+  b.addEventListener("click", () => setLang(b.dataset.lang)));
+const saved = (() => { try { return localStorage.getItem("faceboard-lang"); } catch (e) { return null; } })();
+const initial = ["ja", "en", "zh"].includes(saved) ? saved
+  : (navigator.language || "ja").startsWith("zh") ? "zh"
+  : (navigator.language || "ja").startsWith("en") ? "en" : "ja";
+if (initial !== "ja") setLang(initial);
+</script>
+</body>
+</html>
