@@ -4,7 +4,7 @@
     {
       "id": "1YHX8kZFZL7vxHgXoVZBA7zh_EapHOUjclcjuC8yeMxo",
       "title": "e2eミートアップ初回に行ってきました。自然言語でテストを書く、という話",
-      "views": 233,
+      "views": 235,
       "href": "https://freddiefujiwara.com/blog/1YHX8kZFZL7vxHgXoVZBA7zh_EapHOUjclcjuC8yeMxo",
       "title_en": "I attended the first e2e meetup on December 15, 2026. The topic was writing tests in natural language.",
       "title_zh": "我参加了2026年12月15日举行的第一次端到端测试交流会。主题是用自然语言编写测试。"
@@ -20,7 +20,7 @@
     {
       "id": "1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title": "持ち物リスト",
-      "views": 199,
+      "views": 201,
       "href": "https://freddiefujiwara.com/blog/1tn5P1vB1jnKHSay_FC2AEtNxH0gQZ3_jffRnHuz4YpM",
       "title_en": "Everything I Own",
       "title_zh": "装箱单"
@@ -84,5 +84,5 @@
       "title_zh": "网站管理幕后揭​​秘：用 JavaScript 编写的博客能被 Google 搜索到吗？"
     }
   ],
-  "updated_at": "2026-12-30T04:50:58.796Z"
+  "updated_at": "2026-12-30T13:38:46.781Z"
 }
